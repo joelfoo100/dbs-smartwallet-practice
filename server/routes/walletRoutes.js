@@ -8,7 +8,7 @@ const router = express.Router();
 const RATES_FROM_SGD = {SGD: 1, USD: 0.74, EUR: 0.68, JPY: 112.5};
 
 // GET /api/wallet/dashboard
-router.get('/dashboard', authMiddleware. async (req, res) => {
+router.get('/dashboard', authMiddleware, async (req, res) => {
     try {
         const user = await User.findById(req.userId).select('-password');
         const transactions = await Transaction.find({userId: req.userId}).sort({createdAt: -1}).limit(20);
@@ -38,7 +38,7 @@ router.post('/transfer', authMiddleware, async(req,res) => {
         }
 
         if (sender.wallets[currency] < numericAmount){
-            return res.status(400).json({message: 'Insufficient ${currency} balance.'});
+            return res.status(400).json({message: `Insufficient ${currency} balance.`});
     }
 
         sender.wallets[currency] = Number((sender.wallets[currency] - numericAmount).toFixed(2));
